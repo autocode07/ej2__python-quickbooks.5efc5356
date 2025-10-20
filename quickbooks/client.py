@@ -19,7 +19,7 @@ class Environments(object):
     PRODUCTION = 'production'
 
 
-class QuickBooks(object):
+class QuickBooks():
     MINIMUM_MINOR_VERSION = 75
     company_id = 0
     session = None

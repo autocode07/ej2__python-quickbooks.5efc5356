@@ -240,6 +240,7 @@ class QuickBooks(object):
             return result
 
     def get(self, *args, **kwargs):
+        """TODO: Implement this function"""
         if 'params' not in kwargs:
             kwargs['params'] = {}
         if 'minorversion' not in kwargs['params']:

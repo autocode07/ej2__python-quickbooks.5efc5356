@@ -139,15 +139,6 @@ class QuickBooks(object):
         result = self.get(url)
         return result
 
-    def get_report(self, report_type, qs=None):
-        """Get data from the report endpoint"""
-        if qs is None:
-            qs = {}
-
-        url = self.api_url + "/company/{0}/reports/{1}".format(self.company_id, report_type)
-        result = self.get(url, params=qs)
-        return result
-
     def change_data_capture(self, entity_string, changed_since):
         url = "{0}/company/{1}/cdc".format(self.api_url, self.company_id)
 
@@ -310,12 +301,6 @@ class QuickBooks(object):
         results = self.post(url, request_body, file_path=_file_path, file_bytes=_file_bytes, request_id=request_id, params=params)
 
         return results
-
-    def query(self, select, params=None):
-        url = "{0}/company/{1}/query".format(self.api_url, self.company_id)
-        result = self.post(url, select, content_type='application/text', params=params)
-
-        return result
 
     def isvalid_object_name(self, object_name):
         if object_name not in self._BUSINESS_OBJECTS:

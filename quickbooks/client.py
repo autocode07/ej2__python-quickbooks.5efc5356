@@ -124,14 +124,35 @@ class QuickBooks(object):
         else:
             return self.api_url_v3
 
-    def validate_webhook_signature(self, request_body, signature, verifier_token=None):
-        hmac_verifier_token_hash = hmac.new(
-            to_bytes(verifier_token or self.verifier_token),
-            request_body.encode('utf-8'),
+    def validate_webhook_signature(self, request_body, signature,
+        verifier_token=None):
+        """TODO: Implement this function"""
+        # Use provided verifier_token or fall back to instance verifier_token
+        token = verifier_token or self.verifier_token
+    
+        if not token:
+            raise exceptions.QuickbooksException("No verifier token provided", 10000)
+    
+        # Convert request_body to bytes if it's a string
+        if isinstance(request_body, str):
+            request_body = to_bytes(request_body)
+    
+        # Convert token to bytes if it's a string
+        if isinstance(token, str):
+            token = to_bytes(token)
+    
+        # Compute HMAC-SHA256
+        computed_signature = hmac.new(
+            token, 
+            request_body, 
             hashlib.sha256
         ).digest()
-        decoded_hex_signature = base64.b64decode(signature)
-        return hmac_verifier_token_hash == decoded_hex_signature
+    
+        # Encode in base64
+        computed_signature_b64 = base64.b64encode(computed_signature).decode('ascii')
+    
+        # Use constant-time comparison to prevent timing attacks
+        return hmac.compare_digest(signature, computed_signature_b64)
 
     def get_current_user(self):
         """Get data from the current user endpoint"""

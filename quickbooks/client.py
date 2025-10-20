@@ -240,8 +240,6 @@ class QuickBooks(object):
             return result
 
     def get(self, *args, **kwargs):
-        if 'params' not in kwargs:
-            kwargs['params'] = {}
         if 'minorversion' not in kwargs['params']:
             kwargs['params']['minorversion'] = self.MINIMUM_MINOR_VERSION
         return self.make_request('GET', *args, **kwargs)
